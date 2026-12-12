@@ -22,7 +22,6 @@ PROGRESS_JOBS = [
     "backfill-cluster-member-contexts",
     "backfill-media-vision",
     "backfill-identifier-source-media",
-    "backfill-tranco-checks",
 ]
 RESET_JOBS = [name for name in PROGRESS_JOBS if name != "rebuild-network-sizes"]
 MISSING_COUNT_JOBS = [
@@ -33,7 +32,6 @@ MISSING_COUNT_JOBS = [
     "backfill-identifier-source-media",
     "backfill-media-thumbnails",
     "backfill-media-transcripts",
-    "backfill-tranco-checks",
 ]
 START_ONLY_JOBS = ["backfill-scam-confidence-scope"]
 
@@ -113,7 +111,6 @@ class TestMaintenance:
             ("backfill-identifier-source-media", "missing-identifier-source-media-count"),
             ("backfill-media-thumbnails", "missing-media-thumbnails-count"),
             ("backfill-media-transcripts", "missing-media-transcripts-count"),
-            ("backfill-tranco-checks", "missing-tranco-checks-count"),
         ],
     )
     def test_missing_count(self, api, name, path):
@@ -160,7 +157,6 @@ class TestMaintenance:
             ("reset_failed_media_vision", "POST", "/admin/maintenance/reset-failed-media-vision"),
             ("get_embedding_usage", "GET", "/admin/maintenance/embedding-usage"),
             ("get_opensanctions_bic_status", "GET", "/admin/maintenance/opensanctions-bic-status"),
-            ("get_tranco_status", "GET", "/admin/maintenance/tranco-status"),
             ("get_data_quality_settings", "GET", "/admin/maintenance/data-quality-settings"),
             ("get_task_queue_overview", "GET", "/admin/task-queue/overview"),
             ("refresh_analytics", "POST", "/analytics/refresh"),

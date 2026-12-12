@@ -14,7 +14,6 @@ MAINTENANCE_JOBS = (
     "backfill-identifier-source-media",
     "backfill-media-thumbnails",
     "backfill-media-transcripts",
-    "backfill-tranco-checks",
     "backfill-scam-confidence-scope",
 )
 
@@ -26,7 +25,6 @@ MAINTENANCE_RESET_JOBS = (
     "backfill-cluster-member-contexts",
     "backfill-media-vision",
     "backfill-identifier-source-media",
-    "backfill-tranco-checks",
 )
 
 MAINTENANCE_FORCE_JOBS = ("backfill-cluster-member-contexts",)
@@ -40,7 +38,6 @@ MAINTENANCE_PROGRESS_JOBS = (
     "backfill-cluster-member-contexts",
     "backfill-media-vision",
     "backfill-identifier-source-media",
-    "backfill-tranco-checks",
 )
 
 MAINTENANCE_MISSING_COUNT_JOBS = (
@@ -51,7 +48,6 @@ MAINTENANCE_MISSING_COUNT_JOBS = (
     "backfill-identifier-source-media",
     "backfill-media-thumbnails",
     "backfill-media-transcripts",
-    "backfill-tranco-checks",
 )
 
 REPROCESS_JOBS = ("enrichment-reprocess", "extraction-reprocess", "nsfw-scan")
@@ -122,10 +118,6 @@ class AdminJobsMixin:
     def get_opensanctions_bic_status(self) -> Response:
         """Get the status of the local OpenSanctions BIC mirror."""
         return self._request("GET", "/admin/maintenance/opensanctions-bic-status")
-
-    def get_tranco_status(self) -> Response:
-        """Get the status of the local Tranco top-sites mirror."""
-        return self._request("GET", "/admin/maintenance/tranco-status")
 
     def get_data_quality_settings(self) -> Response:
         """Get the data quality settings of the caller's organisation."""
